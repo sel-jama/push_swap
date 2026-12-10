@@ -4,6 +4,8 @@
 
 A 42 sorting project that takes a list of integers and emits operations that sort them using two stacks.
 
+![One stack operation. A push moves the top value from one stack onto the other.](docs/project-diagram.svg)
+
 ## How the sorter chooses moves
 
 1. Validate the input and give each integer a rank.
