@@ -1,29 +1,25 @@
 # Push Swap
 
-> C · Stack operations · Sorting
+An integer list goes in. A sequence of stack instructions comes out. The checker replays the instructions to verify the result.
 
-A 42 sorting project that takes a list of integers and emits operations that sort them using two stacks.
+### Read an instruction by hand
 
-![One stack operation. A push moves the top value from one stack onto the other.](docs/project-diagram.svg)
+For the input `2 1 3`, one valid sequence is `sa`. Stack tops are on the left.
 
-## How the sorter chooses moves
+| | Stack A | Stack B |
+| --- | --- | --- |
+| Before | `2 1 3` | empty |
+| After `sa` | `1 2 3` | empty |
 
-1. Validate the input and give each integer a rank.
-2. Calculate a target position and rotation cost for moving values between the stacks.
-3. Choose a low-cost move and combine rotations when both stacks move in the same direction.
+For larger inputs, the implementation assigns ranks, finds target positions, and compares the rotation costs of moving candidates. Rotations in the same direction can be combined. [Ranks](get_rank.c) · [Target positions](set_position.c) · [Move selection](sort_stack.c)
 
-See [`get_rank.c`](get_rank.c), [`set_position.c`](set_position.c), and [`sort_stack.c`](sort_stack.c) for the strategy.
+### Count and check the moves
 
-## Build prerequisite
+Supply the compatible `libft/` expected by the [Makefile](Makefile), including the project’s linked-list definitions. That dependency is absent from this checkout.
 
-The sorter and bonus checker expect a compatible `libft/` directory, which is absent from this checkout. Supply the project’s compatible copy with its linked-list definitions before building.
-
-~~~bash
+~~~sh
 make
-./push_swap 3 2 5 1 4
-
 make bonus
+./push_swap 3 2 5 1 4 | wc -l
 ./push_swap 3 2 5 1 4 | ./checker 3 2 5 1 4
 ~~~
-
-The bonus checker reads the emitted operations and verifies the resulting order.
